@@ -3,7 +3,7 @@ import { Alert, Card, Spinner } from "react-bootstrap";
 import SEO from "../components/SEO";
 import { useAuth } from "../context/AuthContext";
 import { getUserOrders } from "../services/orders";
-import { formatPrice } from "../utils/format";
+import { formatPrice, formatUsdPrice } from "../utils/format";
 
 export default function Purchases() {
   const { user } = useAuth();
@@ -41,13 +41,13 @@ export default function Purchases() {
                   {order.items.map((item) => (
                     <div className="d-flex justify-content-between" key={item.productId}>
                       <span>{item.nombre} × {item.quantity}</span>
-                      <strong>{formatPrice(item.subtotal)}</strong>
+                      <strong>{formatPrice(item.subtotal)}<small>{formatUsdPrice(item.subtotalUSD)}</small></strong>
                     </div>
                   ))}
                   <hr />
                   <div className="d-flex justify-content-between">
                     <strong>Total</strong>
-                    <strong>{formatPrice(order.total)}</strong>
+                    <strong>{formatPrice(order.total)}<small>{formatUsdPrice(order.totalUSD)}</small></strong>
                   </div>
                 </Card.Body>
               </Card>

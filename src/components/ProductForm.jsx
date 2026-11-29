@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Alert, Button, Form, Row, Col } from "react-bootstrap";
 import { firebaseError } from "../services/products";
+import { isValidProductImage } from "../utils/productImage";
 
 const categories = ["Discos HDD", "SSD SATA", "SSD NVMe", "Discos Externos", "Accesorios"];
-const emptyProduct = { nombre: "", marca: "", categoria: categories[0], descripcion: "", precio: "", stock: "", imagen: "", capacidad: "", velocidadLectura: "", velocidadEscritura: "" };
+const emptyProduct = { nombre: "", marca: "", categoria: categories[0], descripcion: "", precio: "", precioUSD: "", stock: "", imagen: "", capacidad: "", velocidadLectura: "", velocidadEscritura: "" };
 
 export default function ProductForm({ initialProduct, onSubmit, onCancel }) {
   const [form, setForm] = useState({ ...emptyProduct, ...initialProduct });
@@ -13,12 +14,14 @@ export default function ProductForm({ initialProduct, onSubmit, onCancel }) {
   async function handleSubmit(event) {
     event.preventDefault();
     setError("");
-    const payload = { ...form, precio: Number(form.precio), stock: Number(form.stock) };
+    const payload = { ...form, precio: Number(form.precio), precioUSD: Number(form.precioUSD), stock: Number(form.stock) };
     delete payload.id;
     if (!payload.nombre.trim() || !payload.marca.trim()) return setError("Completá el nombre y la marca del producto.");
     if (!Number.isFinite(payload.precio) || payload.precio <= 0) return setError("El precio debe ser mayor que cero.");
+    if (!Number.isFinite(payload.precioUSD) || payload.precioUSD <= 0) return setError("El precio en dólares debe ser mayor que cero.");
     if (!Number.isInteger(payload.stock) || payload.stock < 0) return setError("El stock debe ser un número entero igual o mayor a cero.");
-    if (!payload.imagen.trim()) return setError("La imagen del producto es obligatoria.");
+    if (!isValidProductImage(payload.imagen.trim())) return setError("Ingresá una URL de imagen válida o uno de los recursos asset:hdd, asset:nvme o asset:portable.");
+    payload.imagen = payload.imagen.trim();
     setSaving(true);
     try {
       await onSubmit(payload);
@@ -41,8 +44,9 @@ export default function ProductForm({ initialProduct, onSubmit, onCancel }) {
         <Col md={6}><Form.Group><Form.Label>Marca *</Form.Label><Form.Control required name="marca" value={form.marca} onChange={change} /></Form.Group></Col>
         <Col md={6}><Form.Group><Form.Label>Categoría *</Form.Label><Form.Select name="categoria" value={form.categoria} onChange={change}>{categories.map((category) => <option key={category}>{category}</option>)}</Form.Select></Form.Group></Col>
         <Col md={3}><Form.Group><Form.Label>Precio (ARS) *</Form.Label><Form.Control required type="number" min="0.01" step="0.01" name="precio" value={form.precio} onChange={change} /></Form.Group></Col>
+        <Col md={3}><Form.Group><Form.Label>Precio (USD) *</Form.Label><Form.Control required type="number" min="0.01" step="0.01" name="precioUSD" value={form.precioUSD} onChange={change} /></Form.Group></Col>
         <Col md={3}><Form.Group><Form.Label>Stock *</Form.Label><Form.Control required type="number" min="0" step="1" name="stock" value={form.stock} onChange={change} /></Form.Group></Col>
-        <Col md={6}><Form.Group><Form.Label>URL de imagen *</Form.Label><Form.Control required type="url" name="imagen" value={form.imagen} onChange={change} /></Form.Group></Col>
+        <Col md={6}><Form.Group><Form.Label>Imagen (URL o asset:hdd, asset:nvme, asset:portable) *</Form.Label><Form.Control required name="imagen" value={form.imagen} onChange={change} /></Form.Group></Col>
         <Col md={6}><Form.Group><Form.Label>Capacidad</Form.Label><Form.Control name="capacidad" placeholder="1TB" value={form.capacidad} onChange={change} /></Form.Group></Col>
         <Col md={6}><Form.Group><Form.Label>Velocidad de lectura</Form.Label><Form.Control name="velocidadLectura" placeholder="7.450 MB/s" value={form.velocidadLectura} onChange={change} /></Form.Group></Col>
         <Col md={6}><Form.Group><Form.Label>Velocidad de escritura</Form.Label><Form.Control name="velocidadEscritura" placeholder="6.900 MB/s" value={form.velocidadEscritura} onChange={change} /></Form.Group></Col>

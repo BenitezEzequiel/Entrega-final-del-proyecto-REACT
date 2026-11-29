@@ -21,11 +21,16 @@ export function CarritoProvider({ children }) {
 
   const value = useMemo(() => {
     const subtotal = items.reduce((sum, item) => sum + item.product.precio * item.quantity, 0);
+    const subtotalUSD = items.every((item) => Number(item.product.precioUSD) > 0)
+      ? items.reduce((sum, item) => sum + item.product.precioUSD * item.quantity, 0)
+      : null;
     return {
       items,
       itemCount: items.reduce((sum, item) => sum + item.quantity, 0),
       subtotal,
       total: subtotal,
+      subtotalUSD,
+      totalUSD: subtotalUSD,
       addItem(product, quantity = 1) {
         setItems((current) => {
           const found = current.find((item) => item.product.id === product.id);

@@ -66,15 +66,20 @@ Los documentos de la colección `products` usan estos campos:
   categoria: "SSD NVMe",
   descripcion: "SSD NVMe PCIe 4.0 de alto rendimiento.",
   precio: 189999,
+  precioUSD: 116.92,
   stock: 12,
-  imagen: "https://...",
+  imagen: "asset:nvme",
   capacidad: "2TB",
   velocidadLectura: "7.450 MB/s",
-  velocidadEscritura: "6.900 MB/s"
+  velocidadEscritura: "6.900 MB/s",
+  cotizacionUSD: 1625,
+  fechaCotizacionUSD: "2026-11-27",
+  fechaPrecio: "2026-11-29",
+  fuentePrecio: "https://..."
 }
 ```
 
-Las categorías válidas son `Discos HDD`, `SSD SATA`, `SSD NVMe`, `Discos Externos` y `Accesorios`. El campo `imagen` debe ser una URL pública accesible; para producción se recomienda cargar imágenes a Firebase Storage.
+Las categorías válidas son `Discos HDD`, `SSD SATA`, `SSD NVMe`, `Discos Externos` y `Accesorios`. `precio` se guarda en pesos argentinos y `precioUSD` en dólares. Los valores USD de la carga inicial usan la cotización vendedora BNA del 27/11/2026; `fechaPrecio` y `fuentePrecio` identifican la vigencia y la referencia comercial. Las imágenes pueden usar los recursos locales `asset:hdd`, `asset:nvme` y `asset:portable`, o una URL pública.
 
 ## Firebase y seguridad
 

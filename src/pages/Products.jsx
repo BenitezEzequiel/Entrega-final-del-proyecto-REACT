@@ -31,7 +31,7 @@ export default function Products({ categoryFilter = "" }) {
     <>
       <SEO title={category ? `${category} | HardStore` : "Productos | HardStore"} description="Explorá discos HDD, SSD SATA, SSD NVMe, discos externos y accesorios en HardStore." />
       <section className="catalog-page">
-        <div className="page-heading"><span className="eyebrow">CATÁLOGO HARDSTORE</span><h1>{category || "Todos los productos"}</h1><p>Almacenamiento para cada necesidad, con asesoramiento experto.</p></div>
+        <div className="page-heading"><span className="eyebrow">CATÁLOGO HARDSTORE</span><h1>{category || "Todos los productos"}</h1><p>Almacenamiento para cada necesidad, con asesoramiento experto.</p><small className="price-reference">Precios relevados el 29/11/2026. USD convertido con dólar oficial vendedor BNA: $1.625 (27/11/2026).</small></div>
         <div className="catalog-toolbar"><SearchBar value={search} onChange={setSearch} /><Form.Select aria-label="Filtrar por categoría" className="category-select" value={category} onChange={(event) => setCategory(event.target.value)}><option value="">Todas las categorías</option>{["Discos HDD", "SSD SATA", "SSD NVMe", "Discos Externos", "Accesorios"].map((item) => <option key={item}>{item}</option>)}</Form.Select></div>
         <div className="results-caption">{filtered.length} {filtered.length === 1 ? "producto" : "productos"}</div>
         <ProductGrid products={pageItems} loading={loading} error={error} />
