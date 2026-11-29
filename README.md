@@ -38,7 +38,7 @@ VITE_ADMIN_EMAIL=admin@hardstore.com
 
 La configuración del proyecto `proyectofinalreact-9fcaf` ya está indicada en `src/firebase/config.js`; las variables permiten reemplazar los valores públicos si usás otro proyecto Firebase.
 
-En Firebase Console habilitá **Authentication → Email/Password** y creá la base **Cloud Firestore**. Creá una cuenta de administrador cuyo email coincida exactamente con `VITE_ADMIN_EMAIL`. Para desarrollo local, reiniciá Vite al cambiar variables de entorno.
+En Firebase Console habilitá **Authentication → Email/Password** y creá la base **Cloud Firestore**. El registro guarda email y nombre en `users/{uid}`; Firebase Authentication administra la contraseña y nunca se copia a Firestore. Creá una cuenta de administrador cuyo email coincida exactamente con `VITE_ADMIN_EMAIL`. Para desarrollo local, completá `.env.local` con la configuración de la app web Firebase y reiniciá Vite al cambiar variables de entorno.
 
 ## Scripts npm
 

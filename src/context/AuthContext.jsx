@@ -6,7 +6,8 @@ import {
   signOut,
   updateProfile,
 } from "firebase/auth";
-import { auth, requireFirebase } from "../firebase/config";
+import { doc, serverTimestamp, setDoc } from "firebase/firestore";
+import { auth, db, requireFirebase } from "../firebase/config";
 
 const AuthContext = createContext(null);
 
@@ -28,7 +29,7 @@ export function AuthProvider({ children }) {
   const value = useMemo(() => {
     const login = (email, password) => {
       requireFirebase();
-      return signInWithEmailAndPassword(auth, email, password);
+      return signInWithEmailAndPassword(auth, email.trim(), password);
     };
     const logout = () => {
       requireFirebase();
@@ -45,8 +46,18 @@ export function AuthProvider({ children }) {
       signOut: logout,
       register: async (name, email, password) => {
         requireFirebase();
-        const credential = await createUserWithEmailAndPassword(auth, email, password);
-        await updateProfile(credential.user, { displayName: name });
+        const displayName = name.trim();
+        const credential = await createUserWithEmailAndPassword(
+          auth,
+          email.trim().toLowerCase(),
+          password,
+        );
+        await updateProfile(credential.user, { displayName });
+        await setDoc(doc(db, "users", credential.user.uid), {
+          email: credential.user.email,
+          displayName,
+          createdAt: serverTimestamp(),
+        });
         setUser(credential.user);
         return credential;
       },
