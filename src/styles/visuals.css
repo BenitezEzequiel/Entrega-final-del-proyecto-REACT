@@ -1,0 +1,124 @@
+:root {
+  --bg: #050608;
+  --panel: #0e1013;
+  --panel-light: #171a1f;
+  --line: rgba(224, 234, 242, 0.12);
+  --white: #f5f7f9;
+}
+
+body,
+.page-main {
+  background: #050608;
+}
+
+.site-navbar {
+  background: #050608;
+}
+
+.hero-section {
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(35, 91, 126, 0.24), transparent 42%),
+    linear-gradient(120deg, #101317, #050608 72%);
+}
+
+.hero-drive {
+  width: 310px;
+  height: 245px;
+  gap: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: rotate(-7deg);
+}
+
+.hero-drive img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 35px rgba(0, 0, 0, 0.7));
+}
+
+.hero-drive span {
+  position: absolute;
+  bottom: 8px;
+  color: #b6dff5;
+}
+
+.category-tile {
+  position: relative;
+  min-height: 190px;
+  align-items: flex-end;
+  overflow: hidden;
+  background: linear-gradient(145deg, #14171b, #090a0c 78%);
+}
+
+.category-tile::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, #0a0c0f 0%, rgba(10, 12, 15, 0.9) 38%, rgba(10, 12, 15, 0.05) 100%);
+  content: "";
+}
+
+.category-tile .category-image {
+  position: absolute;
+  top: 0;
+  right: -3%;
+  width: 75%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.86;
+  transition: transform 0.3s ease;
+}
+
+.category-tile:hover .category-image {
+  transform: scale(1.06);
+}
+
+.category-tile .category-icon,
+.category-tile .category-copy,
+.category-tile .category-arrow {
+  position: relative;
+  z-index: 2;
+}
+
+.category-tile .category-icon {
+  align-self: flex-start;
+  width: 38px;
+  height: 38px;
+  background: rgba(7, 11, 15, 0.82);
+}
+
+.category-tile .category-copy {
+  margin-right: auto;
+}
+
+.performance-panel {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #090b0e;
+}
+
+.performance-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.performance-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 767px) {
+  .hero-drive {
+    width: 220px;
+    height: 180px;
+  }
+
+  .category-tile {
+    min-height: 165px;
+  }
+}

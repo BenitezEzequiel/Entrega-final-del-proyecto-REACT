@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="board" x1="100" y1="130" x2="535" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1b6a8f"/>
+      <stop offset=".48" stop-color="#12384c"/>
+      <stop offset="1" stop-color="#101820"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="240" y1="150" x2="360" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#333a42"/>
+      <stop offset="1" stop-color="#101317"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="325" cy="329" rx="234" ry="24" fill="#000" fill-opacity=".48"/>
+  <g transform="rotate(-12 320 210)">
+    <rect x="80" y="145" width="476" height="134" rx="20" fill="url(#board)" stroke="#72bce7" stroke-opacity=".72" stroke-width="3"/>
+    <path d="M104 164h422M104 259h422" stroke="#a4d8f6" stroke-opacity=".16" stroke-width="2"/>
+    <rect x="131" y="171" width="36" height="82" rx="5" fill="#d4aa55"/>
+    <path d="M140 175v75m9-75v75m9-75v75" stroke="#6b4c1d" stroke-width="2"/>
+    <rect x="205" y="165" width="105" height="93" rx="9" fill="url(#chip)" stroke="#78909c" stroke-opacity=".45" stroke-width="2"/>
+    <rect x="327" y="165" width="105" height="93" rx="9" fill="url(#chip)" stroke="#78909c" stroke-opacity=".45" stroke-width="2"/>
+    <rect x="449" y="174" width="62" height="74" rx="7" fill="#10171c" stroke="#80cafa" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M224 179h67m-67 11h67m-67 11h67m-67 11h67m-67 11h67m-67 11h67" stroke="#60717c" stroke-width="2"/>
+    <path d="M346 179h67m-67 11h67m-67 11h67m-67 11h67m-67 11h67m-67 11h67" stroke="#60717c" stroke-width="2"/>
+    <circle cx="112" cy="211" r="7" fill="#0b1720" stroke="#96d7fb" stroke-width="3"/>
+    <circle cx="535" cy="211" r="7" fill="#0b1720" stroke="#96d7fb" stroke-width="3"/>
+    <path d="M177 185h18m-18 17h18m-18 17h18m-18 17h18m247-52h15m-15 17h15m-15 17h15m-15 17h15" stroke="#7ed2ff" stroke-opacity=".65" stroke-width="2"/>
+    <text x="213" y="301" fill="#d7efff" fill-opacity=".78" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="5">NVMe PCIe 4.0</text>
+  </g>
+</svg>
