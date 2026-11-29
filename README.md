@@ -84,7 +84,7 @@ La aplicación exporta la inicialización de Firebase desde `src/firebase/config
 
 `firestore.rules` es una plantilla inicial. Antes de desplegarla, reemplazá `admin@hardstore.com` por el email administrador real, que debe coincidir con `VITE_ADMIN_EMAIL`. La comprobación de administrador en React solo controla la interfaz: las reglas de Firestore son las que protegen los datos. En producción es preferible asignar un custom claim de administrador desde un entorno confiable y validar ese claim en las reglas, en vez de autorizar por email.
 
-Las rutas protegidas requieren usuario autenticado. `/mis-compras` está preparado como espacio de historial, pero el flujo de checkout y la creación de pedidos todavía no están implementados. No registres datos de pago en Firestore desde el cliente.
+Las rutas protegidas requieren usuario autenticado. `/mis-compras` muestra el historial de pedidos registrados por el usuario. El checkout crea un pedido en Firestore sin datos de pago y luego vacía el carrito.
 
 ## Estructura
 
