@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { HashRouter, Route, Routes } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { AuthProvider } from "./context/AuthContext";
 import { CarritoProvider } from "./context/CarritoContext";
@@ -21,7 +21,7 @@ export default function App() {
     <HelmetProvider>
       <AuthProvider>
         <CarritoProvider>
-          <BrowserRouter>
+          <HashRouter>
             <Layout>
               <Routes>
                 <Route path="/" element={<Home />} />
@@ -39,7 +39,7 @@ export default function App() {
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Layout>
-          </BrowserRouter>
+          </HashRouter>
         </CarritoProvider>
       </AuthProvider>
     </HelmetProvider>
