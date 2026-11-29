@@ -105,6 +105,15 @@ src/
 
 ## Deploy
 
-Ejecutá `npm run build` y publicá el contenido de `dist/` en un hosting estático (Firebase Hosting, Netlify o Vercel). Configurá las variables `VITE_FIREBASE_*` y `VITE_ADMIN_EMAIL` en el panel del proveedor y una regla de fallback SPA hacia `index.html`. Publicá las reglas de `firestore.rules` tras ajustar el administrador.
+Firebase Hosting está configurado para publicar `dist/` y redirigir las rutas de la SPA a `index.html`. Definí las variables `VITE_FIREBASE_*` y `VITE_ADMIN_EMAIL` en el entorno antes de compilar; las variables `VITE_*` se incorporan al build.
+
+Para publicar en el proyecto configurado, iniciá sesión con Firebase CLI y ejecutá:
+
+```sh
+npm run build
+npx firebase-tools deploy --only hosting
+```
+
+La configuración local apunta al proyecto `proyectofinalreact-9fcaf`. Publicar reglas de Firestore es una acción separada: `npx firebase-tools deploy --only firestore:rules`.
 
 SEO usa títulos y descripciones dinámicos con React Helmet Async. Para indexación robusta en producción, considerá prerenderizado/SSR, ya que el contenido React se renderiza del lado del cliente.
