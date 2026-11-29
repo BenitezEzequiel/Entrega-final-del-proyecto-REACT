@@ -24,21 +24,19 @@ Tienda online de almacenamiento digital para el local HardStore del aeropuerto d
 npm install
 ```
 
-Copiá `.env.example` a `.env.local` y completá las credenciales de la aplicación web Firebase:
+En Firebase Console, creá o seleccioná un proyecto y registrá una aplicación web. Copiá la configuración que muestra Firebase Console a `.env.local` (podés usar `.env.example` como plantilla):
 
 ```env
-VITE_FIREBASE_API_KEY=...
-VITE_FIREBASE_APP_ID=...
-VITE_FIREBASE_AUTH_DOMAIN=proyectofinalreact-9fcaf.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=proyectofinalreact-9fcaf
-VITE_FIREBASE_STORAGE_BUCKET=proyectofinalreact-9fcaf.appspot.com
-VITE_FIREBASE_MESSAGING_SENDER_ID=123456789
+VITE_FIREBASE_API_KEY=tu_api_key
+VITE_FIREBASE_AUTH_DOMAIN=tu-proyecto.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=tu-project-id
+VITE_FIREBASE_STORAGE_BUCKET=tu-proyecto.firebasestorage.app
+VITE_FIREBASE_MESSAGING_SENDER_ID=tu_sender_id
+VITE_FIREBASE_APP_ID=tu_app_id
 VITE_ADMIN_EMAIL=admin@hardstore.com
 ```
 
-La configuración del proyecto `proyectofinalreact-9fcaf` ya está indicada en `src/firebase/config.js`; las variables permiten reemplazar los valores públicos si usás otro proyecto Firebase.
-
-En Firebase Console habilitá **Authentication → Email/Password** y creá la base **Cloud Firestore**. El registro guarda email y nombre en `users/{uid}`; Firebase Authentication administra la contraseña y nunca se copia a Firestore. Creá una cuenta de administrador cuyo email coincida exactamente con `VITE_ADMIN_EMAIL`. Para desarrollo local, completá `.env.local` con la configuración de la app web Firebase y reiniciá Vite al cambiar variables de entorno.
+En Firebase Console habilitá **Authentication → Sign-in method → Email/Password** y creá la base de datos en **Firestore Database**. Para empezar, elegí el modo de producción. El registro guarda email y nombre en `users/{uid}`; Firebase Authentication administra la contraseña y nunca se copia a Firestore. Creá una cuenta de administrador cuyo email coincida exactamente con `VITE_ADMIN_EMAIL` y con el email permitido en `firestore.rules`. Para desarrollo local, completá `.env.local` y reiniciá Vite después de cambiar variables de entorno.
 
 ## Scripts npm
 
@@ -82,7 +80,7 @@ Las categorías válidas son `Discos HDD`, `SSD SATA`, `SSD NVMe`, `Discos Exter
 
 La aplicación exporta la inicialización de Firebase desde `src/firebase/config.js`; si las variables faltan, mostrará un mensaje claro al consultar el catálogo y no intentará inicializar Firebase.
 
-`firestore.rules` es una plantilla inicial. Antes de desplegarla, reemplazá `admin@hardstore.com` por el email administrador real, que debe coincidir con `VITE_ADMIN_EMAIL`. La comprobación de administrador en React solo controla la interfaz: las reglas de Firestore son las que protegen los datos. En producción es preferible asignar un custom claim de administrador desde un entorno confiable y validar ese claim en las reglas, en vez de autorizar por email.
+`firestore.rules` restringe las escrituras del catálogo al administrador y limita los perfiles y pedidos a sus propietarios. El email permitido en las reglas debe coincidir con `VITE_ADMIN_EMAIL`. Para publicar las reglas con Firebase CLI, iniciá sesión y ejecutá `firebase deploy --only firestore:rules --project tu-project-id`; `firebase.json` ya apunta a `firestore.rules`. También podés copiarlas desde Firebase Console → Firestore Database → Rules. La comprobación de administrador en React solo controla la interfaz: las reglas de Firestore son las que protegen los datos. En producción es preferible asignar un custom claim de administrador desde un entorno confiable y validar ese claim en las reglas, en vez de autorizar por email.
 
 Las rutas protegidas requieren usuario autenticado. `/mis-compras` muestra el historial de pedidos registrados por el usuario. El checkout crea un pedido en Firestore sin datos de pago y luego vacía el carrito.
 
